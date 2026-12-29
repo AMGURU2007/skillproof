@@ -109,25 +109,25 @@
 :root[data-theme='light'] {
   color-scheme: light;
 
-  /* Core Surfaces (Academic Clarity — Soft Cool Neutrals) */
-  --bg-main: #f5f7fb;
-  --bg-main-rgb: 245 247 251;
-  --bg-secondary: #ffffff;
-  --bg-secondary-rgb: 255 255 255;
+  /* Core Surfaces (Milky-White Studio Default — Glare-Free) */
+  --bg-main: #fafbfd;
+  --bg-main-rgb: 250 251 253;
+  --bg-secondary: #f3f6fa;
+  --bg-secondary-rgb: 243 246 250;
   --bg-card: #ffffff;
   --bg-card-rgb: 255 255 255;
-  --bg-elevated: #eef3f9;
-  --bg-elevated-rgb: 238 243 249;
+  --bg-elevated: #f3f6fa;
+  --bg-elevated-rgb: 243 246 250;
 
   /* Typography */
   --text-primary: #172033;
   --text-primary-rgb: 23 32 51;
-  --text-secondary: #526176;
-  --text-secondary-rgb: 82 97 118;
-  --text-muted: #78869b;
-  --text-muted-rgb: 120 134 155;
+  --text-secondary: #4b5a70;
+  --text-secondary-rgb: 75 90 112;
+  --text-muted: #7a889e;
+  --text-muted-rgb: 122 136 158;
 
-  /* Semantic Color Psychology Accents (WCAG-tuned for light surfaces) */
+  /* Semantic Color Psychology Accents (WCAG-tuned for milky-white surfaces) */
   --accent-primary: #089fc5;
   --accent-primary-rgb: 8 159 197;
   --accent-secondary: #356deb;
@@ -142,23 +142,23 @@
   --accent-error-rgb: 217 63 76;
 
   /* Borders & Depth */
-  --border-color: #dce4ee;
-  --border-strong: #c2cedf;
-  --grid-line: rgba(23, 32, 51, 0.045);
-  --shadow-card: 0 10px 28px -14px rgba(23, 32, 51, 0.12), 0 2px 6px -2px rgba(23, 32, 51, 0.06);
-  --shadow-elevated: 0 18px 40px -12px rgba(23, 32, 51, 0.18), 0 4px 10px -4px rgba(23, 32, 51, 0.08);
-  --shadow-brand: 0 8px 22px -6px rgba(8, 159, 197, 0.30);
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --grid-line: rgba(23, 32, 51, 0.036);
+  --shadow-card: 0 4px 20px rgba(23, 32, 51, 0.05);
+  --shadow-elevated: 0 12px 34px rgba(23, 32, 51, 0.09);
+  --shadow-brand: 0 8px 22px -6px rgba(53, 109, 235, 0.28);
 
-  /* Ambient Canvas Gradients */
-  --canvas-glow-1: rgba(8, 159, 197, 0.08);
-  --canvas-glow-2: rgba(53, 109, 235, 0.07);
-  --canvas-glow-3: rgba(109, 92, 231, 0.05);
+  /* Ambient Canvas Gradients (Ultra-Subtle Studio Glow) */
+  --canvas-glow-1: rgba(8, 159, 197, 0.06);
+  --canvas-glow-2: rgba(53, 109, 235, 0.05);
+  --canvas-glow-3: rgba(109, 92, 231, 0.04);
 
   /* Glass Surfaces */
-  --glass-bg: rgba(255, 255, 255, 0.90);
-  --glass-nav-bg: rgba(255, 255, 255, 0.86);
-  --overlay-bg: rgba(23, 32, 51, 0.45);
-  --code-bg: #eef3f9;
+  --glass-bg: rgba(255, 255, 255, 0.96);
+  --glass-nav-bg: rgba(255, 255, 255, 0.90);
+  --overlay-bg: rgba(23, 32, 51, 0.42);
+  --code-bg: #f3f6fa;
 
   /* Scrollbars */
   --scroll-track: #edf2f8;
@@ -450,4 +450,73 @@ html.theme-transitioning *::after {
 
 .animate-fade-in {
   animation: fadeIn 0.26s ease-out both;
+}
+
+/* Anti-gravity spatial motion (GPU-accelerated, zero layout thrash) */
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes floatDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -16px, 0) scale(1.06); }
+}
+
+@keyframes floatDriftAlt {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-16px, 14px, 0) scale(0.96); }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-1 {
+  animation: floatDrift 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-2 {
+  animation: floatDriftAlt 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.antigrav-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+
+.antigrav-card:hover {
+  transform: translate3d(0, -6px, 0) scale(1.015);
+  box-shadow: var(--shadow-elevated);
+  border-color: var(--tone-cyan-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-orb-1,
+  .animate-orb-2,
+  .animate-scale-in {
+    animation: none !important;
+  }
+  .antigrav-card:hover {
+    transform: none !important;
+  }
 }

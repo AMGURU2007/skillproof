@@ -4,9 +4,9 @@ import { useAuth } from '../context/AuthContext';
 import LoadingSpinner from '../components/LoadingSpinner';
 
 export function getHomePathForRole(role) {
-  if (role === 'mentor') return '/mentor';
-  if (role === 'admin') return '/admin';
-  return '/dashboard';
+  if (role === 'mentor') return '/mentor/dashboard';
+  if (role === 'admin') return '/admin/dashboard';
+  return '/student/dashboard';
 }
 
 export default function ProtectedRoute({ children, roles }) {

@@ -24,7 +24,7 @@ import { API_DOCS_URL } from '../services/api';
 
 const NAV_BY_ROLE = {
   student: [
-    { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/student/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/challenges', label: 'Challenges', icon: Code2 },
     { to: '/submissions', label: 'My Submissions', icon: Send },
     { to: '/skills', label: 'Skill Profile', icon: ShieldCheck },
@@ -33,13 +33,13 @@ const NAV_BY_ROLE = {
     { to: '/profile', label: 'Profile Settings', icon: UserCircle2 },
   ],
   mentor: [
-    { to: '/mentor', label: 'Mentor Dashboard', icon: LayoutDashboard },
+    { to: '/mentor/dashboard', label: 'Mentor Dashboard', icon: LayoutDashboard },
     { to: '/mentor/reviews', label: 'Submission Reviews', icon: ClipboardCheck },
     { to: '/mentor/students', label: 'Students Progress', icon: Users },
     { to: '/challenges', label: 'Challenge Library', icon: Code2 },
   ],
   admin: [
-    { to: '/admin', label: 'Admin Dashboard', icon: LayoutDashboard },
+    { to: '/admin/dashboard', label: 'Admin Dashboard', icon: LayoutDashboard },
     { to: '/admin/users', label: 'Manage Users', icon: Users },
     { to: '/admin/challenges', label: 'Manage Challenges', icon: FolderKanban },
     { to: '/admin/opportunities', label: 'Opportunities', icon: Briefcase },
@@ -89,7 +89,7 @@ export default function DashboardLayout({ children }) {
               <NavLink
                 key={item.to}
                 to={item.to}
-                end={item.to === '/mentor' || item.to === '/admin' || item.to === '/dashboard'}
+                end={item.to.endsWith('/dashboard')}
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) =>
                   `nav-pill ${isActive ? 'nav-pill-active' : 'nav-pill-inactive'}`

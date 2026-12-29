@@ -1,0 +1,47 @@
+1
+00:00:00,150 --> 00:00:06,798
+Welcome to SkillProof AI — prove your practical skills, earn verified proof, and unlock real career opportunities.
+
+2
+00:00:07,248 --> 00:00:16,272
+Five clean steps. Pick a real challenge, get a weighted rubric score, earn mentor verification, build clickable proof cards, and match straight to internships.
+
+3
+00:00:16,748 --> 00:00:23,444
+Once a mentor verifies your work, your skill badge upgrades live — boosting your exact internship match percentage immediately.
+
+4
+00:00:24,248 --> 00:00:32,504
+On the homepage, hit the theme switcher for Milky-White or Dark mode, click Sign In or Create Account in the top right, or jump right in from the bottom buttons.
+
+5
+00:00:33,248 --> 00:00:40,088
+Sign up in seconds — enter your name, pick Student or Mentor, and click Create Account to launch your personal workspace.
+
+6
+00:00:40,538 --> 00:00:49,490
+Your Student Dashboard tracks everything at a glance — live KPIs at the top, your interactive Skill Radar Chart on the left, and recent evaluations on the right.
+
+7
+00:00:49,940 --> 00:00:59,876
+In Challenges, filter Python, Web, SQL, and AI tasks, open any card, write your solution with your GitHub link, and hit Submit & Run Preliminary Check.
+
+8
+00:01:00,326 --> 00:01:07,958
+Seconds later, you get a transparent weighted score across six criteria, full feedback summary, strengths, and exact improvement tips.
+
+9
+00:01:08,408 --> 00:01:16,232
+On the Mentor side, pick a pending submission from the queue, inspect the code preview, dial in the rubric sliders, and approve to certify the skill.
+
+10
+00:01:17,008 --> 00:01:25,336
+Back on your Skill Profile, tap any verified card to open the Proof Drawer — linking straight to the challenge, score, repo link, and mentor note.
+
+11
+00:01:25,786 --> 00:01:35,122
+Check Skill-Gap Analyzer for your readiness score, hit Prove Missing Skill to jump right in, compare live internship match percentages, and manage it all inside the Admin Console.
+
+12
+00:01:36,386 --> 00:01:41,594
+SkillProof AI — Prove Your Skills, Unlock Your Future. Create your account now!

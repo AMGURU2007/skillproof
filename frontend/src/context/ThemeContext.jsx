@@ -17,7 +17,7 @@ function getInitialTheme() {
   } catch {
     // Ignore storage access errors (private browsing)
   }
-  return 'system';
+  return 'light';
 }
 
 function applyRootTheme(resolved, animate = false) {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,13 +9,13 @@
       name="description"
       content="SkillProof AI — Prove Your Skills. Unlock Your Future. Complete practical challenges, earn mentor-verified skill proof, and match with internships."
     />
-    <!-- Blocking theme bootstrap: prevents FOUC before React hydration -->
+    <!-- Blocking theme bootstrap: defaults to Milky-White Light Mode with zero FOUC -->
     <script>
       (function () {
         try {
           var key = 'skillproof_theme';
           var stored = localStorage.getItem(key);
-          var pref = stored === 'dark' || stored === 'light' || stored === 'system' ? stored : 'system';
+          var pref = stored === 'dark' || stored === 'light' || stored === 'system' ? stored : 'light';
           var mql = window.matchMedia('(prefers-color-scheme: dark)');
           var resolved = pref === 'system' ? (mql.matches ? 'dark' : 'light') : pref;
           var root = document.documentElement;
@@ -23,8 +23,8 @@
           root.classList.toggle('dark', resolved === 'dark');
           root.style.colorScheme = resolved;
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.classList.remove('dark');
         }
       })();
     </script>

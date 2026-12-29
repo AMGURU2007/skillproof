@@ -1,8 +1,32 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/videos/(.*)",
+      "destination": "/videos/$1"
+    },
+    {
+      "source": "/explainers/(.*)",
+      "destination": "/explainers/$1"
+    },
+    {
+      "source": "/((?!videos/|explainers/|assets/|favicon\\.png|skillproof-logo\\.jpg).*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/videos/(.*\\.mp4)",
+      "headers": [
+        { "key": "Content-Type", "value": "video/mp4" },
+        { "key": "Accept-Ranges", "value": "bytes" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/explainers/(.*\\.png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
     }
   ]
 }

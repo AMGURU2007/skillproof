@@ -10,14 +10,29 @@ import {
 } from 'recharts';
 import { useChartTheme } from '../hooks/useChartTheme';
 
+const SHORT_LABELS = {
+  'Object-Oriented Programming': 'OOP',
+  'Database Management': 'DB / SQL',
+  'Artificial Intelligence': 'AI / ML',
+  'Application Design': 'App Design',
+  'API Development': 'API Dev',
+  'Data Structures': 'DSA',
+  'Data Analysis': 'Analytics',
+  'Machine Learning': 'ML',
+};
+
 export default function SkillRadarChart({ skills = [], height = 290 }) {
   const chart = useChartTheme();
-  const data = skills.slice(0, 8).map((s) => ({
-    subject: s.skill || s.skill_name || s.name,
-    score: Number(s.score ?? s.proficiency_score ?? 0),
-    fullMark: 100,
-    status: s.status || 'Evaluated',
-  }));
+  const data = skills.slice(0, 8).map((s) => {
+    const raw = s.skill || s.skill_name || s.name || '';
+    return {
+      subject: SHORT_LABELS[raw] || (raw.length > 16 ? `${raw.slice(0, 14)}…` : raw),
+      fullName: raw,
+      score: Number(s.score ?? s.proficiency_score ?? 0),
+      fullMark: 100,
+      status: s.status || 'Evaluated',
+    };
+  });
 
   if (data.length < 3) {
     return (
@@ -53,6 +68,7 @@ export default function SkillRadarChart({ skills = [], height = 290 }) {
             contentStyle={chart.tooltipStyle}
             labelStyle={chart.labelStyle}
             itemStyle={chart.itemStyle}
+            labelFormatter={(_label, payload) => payload?.[0]?.payload?.fullName || _label}
             formatter={(val, _name, props) => [
               `${val}/100 (${props.payload.status})`,
               'Proficiency',
