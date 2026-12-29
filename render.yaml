@@ -1,0 +1,32 @@
+# Render Blueprint — SkillProof AI Backend + Managed PostgreSQL
+# Powered by Quantum Rockers
+
+services:
+  - type: web
+    name: skillproof-ai-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: USE_SQLITE_FALLBACK
+        value: "false"
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: skillproof-postgres
+          property: connectionString
+      - key: CORS_ORIGINS
+        value: https://skillproof.vercel.app,http://localhost:5173,http://localhost:3000
+
+databases:
+  - name: skillproof-postgres
+    plan: free
+    databaseName: skillproof_db
+    user: skillproof

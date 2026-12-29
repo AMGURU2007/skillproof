@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "SkillProof AI",
+    "slug": "skillproof-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.quantumrockers.skillproof"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "package": "com.quantumrockers.skillproof"
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    },
+    "extra": {
+      "tagline": "Prove Your Skills. Unlock Your Future.",
+      "poweredBy": "Quantum Rockers"
+    }
+  }
+}
