@@ -23,9 +23,7 @@ from app.api import (
     submissions,
 )
 from app.core.config import settings
-from app.database.base import Base
-from app.database.seed import seed_database
-from app.database.session import ACTIVE_DB_ENGINE, SessionLocal, engine
+from app.database.session import ACTIVE_DB_ENGINE, ensure_db_initialized
 from app.services.ai_service import get_ai_status
 
 logging.basicConfig(
@@ -34,18 +32,18 @@ logging.basicConfig(
 )
 logger = logging.getLogger("skillproof.main")
 
+# Allow all *.vercel.app deployments, localhost dev servers, LAN IPs, and Expo Go origins.
+CORS_ORIGIN_REGEX = (
+    r"^(https://([a-zA-Z0-9-]+\.)*vercel\.app"
+    r"|https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)(:\d+)?"
+    r"|exp://[a-zA-Z0-9.:-]+)$"
+)
+
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    logger.info("Initializing SkillProof AI database schema (engine=%s)...", ACTIVE_DB_ENGINE)
-    Base.metadata.create_all(bind=engine)
-    if settings.SEED_DEMO_DATA:
-        db = SessionLocal()
-        try:
-            seed_database(db)
-            logger.info("Demo seed check completed.")
-        finally:
-            db.close()
+    logger.info("Initializing SkillProof AI database (engine=%s)...", ACTIVE_DB_ENGINE)
+    ensure_db_initialized()
     yield
 
 
@@ -69,11 +67,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
-    allow_origin_regex=(
-        r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)(:\d+)?$"
-        if settings.ENVIRONMENT == "development"
-        else None
-    ),
+    allow_origin_regex=CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
@@ -105,11 +99,17 @@ def root():
 
 @app.get("/api/health", tags=["System"])
 def health_check():
+    initialized = ensure_db_initialized()
     return {
         "status": "ok",
         "app": settings.APP_NAME,
         "version": settings.APP_VERSION,
         "database_engine": ACTIVE_DB_ENGINE,
+        "database_initialized": initialized,
         "primary_database": "postgresql",
         "ai_service": get_ai_status(),
     }
+
+
+# Expose ASGI app explicitly for Vercel Serverless Functions (@vercel/python)
+handler = app

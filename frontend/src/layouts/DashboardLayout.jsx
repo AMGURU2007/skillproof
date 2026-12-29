@@ -20,6 +20,7 @@ import { useAuth } from '../context/AuthContext';
 import StatusBadge from '../components/StatusBadge';
 import ThemeSwitcher from '../components/ThemeSwitcher';
 import BrandLogo from '../components/BrandLogo';
+import { API_DOCS_URL } from '../services/api';
 
 const NAV_BY_ROLE = {
   student: [
@@ -200,7 +201,7 @@ export default function DashboardLayout({ children }) {
               <ThemeSwitcher />
             </div>
             <a
-              href="/docs"
+              href={API_DOCS_URL}
               target="_blank"
               rel="noreferrer"
               className="btn-secondary hidden py-1.5 px-3 text-xs md:inline-flex"

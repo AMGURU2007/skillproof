@@ -20,7 +20,7 @@ import { getHomePathForRole } from '../routes/ProtectedRoute';
 import ThemeSwitcher from '../components/ThemeSwitcher';
 import BrandLogo from '../components/BrandLogo';
 import StatusBadge from '../components/StatusBadge';
-import api from '../services/api';
+import api, { API_DOCS_URL } from '../services/api';
 
 const SAMPLE_PROOFS = [
   {
@@ -489,7 +489,7 @@ export default function LandingPage() {
             © 2026 <strong className="text-theme-ink">SkillProof AI</strong> · Powered by Quantum Rockers
           </span>
           <div className="flex items-center gap-5">
-            <a href="/docs" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-theme-cyan">
+            <a href={API_DOCS_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-theme-cyan">
               API Docs <ExternalLink className="h-3 w-3" />
             </a>
             <Link to="/login" className="hover:text-theme-cyan">Sign In</Link>
