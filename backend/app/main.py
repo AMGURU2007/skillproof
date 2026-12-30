@@ -18,6 +18,7 @@ from app.api import (
     evaluations,
     mentor,
     opportunities,
+    projects,
     skills,
     students,
     submissions,
@@ -78,6 +79,7 @@ API_PREFIX = "/api"
 app.include_router(auth.router, prefix=API_PREFIX)
 app.include_router(students.router, prefix=API_PREFIX)
 app.include_router(challenges.router, prefix=API_PREFIX)
+app.include_router(projects.router, prefix=API_PREFIX)
 app.include_router(submissions.router, prefix=API_PREFIX)
 app.include_router(evaluations.router, prefix=API_PREFIX)
 app.include_router(skills.router, prefix=API_PREFIX)

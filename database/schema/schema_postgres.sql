@@ -261,9 +261,39 @@ CREATE TABLE IF NOT EXISTS activity_logs (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS projects (
+    id SERIAL PRIMARY KEY,
+    owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title VARCHAR(200) NOT NULL,
+    description TEXT NOT NULL,
+    category VARCHAR(80) NOT NULL,
+    tech_stack JSONB NOT NULL DEFAULT '[]'::jsonb,
+    repo_url VARCHAR(500),
+    demo_url VARCHAR(500),
+    documentation_url VARCHAR(500),
+    status VARCHAR(40) NOT NULL DEFAULT 'Submitted'
+        CHECK (status IN ('Draft', 'Submitted', 'Under Review', 'Revision Requested', 'Verified')),
+    is_public BOOLEAN NOT NULL DEFAULT TRUE,
+    mentor_feedback TEXT,
+    verified_at TIMESTAMPTZ,
+    verified_by_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS project_skills (
+    id SERIAL PRIMARY KEY,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    skill_id INTEGER NOT NULL REFERENCES skills(id) ON DELETE CASCADE,
+    UNIQUE (project_id, skill_id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_submissions_student ON submissions(student_id);
 CREATE INDEX IF NOT EXISTS idx_submissions_challenge ON submissions(challenge_id);
 CREATE INDEX IF NOT EXISTS idx_submissions_status ON submissions(status);
 CREATE INDEX IF NOT EXISTS idx_student_skills_student ON student_skills(student_id);
 CREATE INDEX IF NOT EXISTS idx_evidence_student ON evidence(student_id);
 CREATE INDEX IF NOT EXISTS idx_activity_created ON activity_logs(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_projects_owner ON projects(owner_id);
+CREATE INDEX IF NOT EXISTS idx_projects_category ON projects(category);
+CREATE INDEX IF NOT EXISTS idx_projects_status ON projects(status);

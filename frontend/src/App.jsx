@@ -15,6 +15,7 @@ const StudentDashboard = lazy(() => import('./pages/StudentDashboard'));
 const StudentProfilePage = lazy(() => import('./pages/StudentProfilePage'));
 const ChallengesPage = lazy(() => import('./pages/ChallengesPage'));
 const ChallengeDetailPage = lazy(() => import('./pages/ChallengeDetailPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const SubmissionsPage = lazy(() => import('./pages/SubmissionsPage'));
 const SubmissionDetailPage = lazy(() => import('./pages/SubmissionDetailPage'));
 const SkillProfilePage = lazy(() => import('./pages/SkillProfilePage'));
@@ -73,6 +74,7 @@ export default function App() {
               {/* Shared authenticated views */}
               <Route path="/challenges" element={<WithLayout roles={['student', 'mentor', 'admin']}><ChallengesPage /></WithLayout>} />
               <Route path="/challenges/:id" element={<WithLayout roles={['student', 'mentor', 'admin']}><ChallengeDetailPage /></WithLayout>} />
+              <Route path="/projects" element={<WithLayout roles={['student', 'mentor', 'admin']}><ProjectsPage /></WithLayout>} />
               <Route path="/submissions/:id" element={<WithLayout roles={['student', 'mentor', 'admin']}><SubmissionDetailPage /></WithLayout>} />
 
               {/* Mentor */}

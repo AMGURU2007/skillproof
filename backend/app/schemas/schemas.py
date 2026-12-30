@@ -262,3 +262,72 @@ class OpportunityApplyRequest(BaseModel):
 class AdminUserUpdate(BaseModel):
     is_active: Optional[bool] = None
     role: Optional[str] = Field(default=None, pattern="^(student|mentor|admin)$")
+
+
+# ── Projects ──────────────────────────────────────────────────────────────────
+
+class ProjectCreate(BaseModel):
+    title: str = Field(..., min_length=3, max_length=200)
+    description: str = Field(..., min_length=15, max_length=5000)
+    category: str = Field(..., min_length=2, max_length=80)
+    tech_stack: List[str] = Field(default_factory=list)
+    repo_url: Optional[str] = None
+    demo_url: Optional[str] = None
+    documentation_url: Optional[str] = None
+    skill_ids: List[int] = Field(default_factory=list)
+    is_public: bool = True
+    save_as_draft: bool = False
+
+    @field_validator("repo_url", "demo_url", "documentation_url")
+    @classmethod
+    def check_urls(cls, v: Optional[str]) -> Optional[str]:
+        return validate_safe_url(v)
+
+    @field_validator("tech_stack")
+    @classmethod
+    def normalize_tech_stack(cls, items: List[str]) -> List[str]:
+        cleaned: List[str] = []
+        seen: set[str] = set()
+        for item in items:
+            tag = item.strip()
+            if tag and tag.lower() not in seen:
+                seen.add(tag.lower())
+                cleaned.append(tag[:40])
+        return cleaned[:20]
+
+
+class ProjectUpdate(BaseModel):
+    title: Optional[str] = Field(default=None, min_length=3, max_length=200)
+    description: Optional[str] = Field(default=None, min_length=15, max_length=5000)
+    category: Optional[str] = Field(default=None, min_length=2, max_length=80)
+    tech_stack: Optional[List[str]] = None
+    repo_url: Optional[str] = None
+    demo_url: Optional[str] = None
+    documentation_url: Optional[str] = None
+    skill_ids: Optional[List[int]] = None
+    is_public: Optional[bool] = None
+    save_as_draft: Optional[bool] = None
+
+    @field_validator("repo_url", "demo_url", "documentation_url")
+    @classmethod
+    def check_urls(cls, v: Optional[str]) -> Optional[str]:
+        return validate_safe_url(v)
+
+    @field_validator("tech_stack")
+    @classmethod
+    def normalize_tech_stack(cls, items: Optional[List[str]]) -> Optional[List[str]]:
+        if items is None:
+            return None
+        cleaned: List[str] = []
+        seen: set[str] = set()
+        for item in items:
+            tag = item.strip()
+            if tag and tag.lower() not in seen:
+                seen.add(tag.lower())
+                cleaned.append(tag[:40])
+        return cleaned[:20]
+
+
+class ProjectReviewRequest(BaseModel):
+    status: str = Field(..., pattern="^(Under Review|Revision Requested|Verified)$")
+    mentor_feedback: str = Field(..., min_length=5, max_length=3000)

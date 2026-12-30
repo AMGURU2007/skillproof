@@ -440,3 +440,49 @@ class ActivityLog(Base):
     )
 
     user: Mapped[Optional["User"]] = relationship(back_populates="activity_logs")
+
+
+class Project(Base, TimestampMixin):
+    __tablename__ = "projects"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    owner_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    category: Mapped[str] = mapped_column(String(80), nullable=False, index=True)
+    tech_stack: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    repo_url: Mapped[Optional[str]] = mapped_column(String(500))
+    demo_url: Mapped[Optional[str]] = mapped_column(String(500))
+    documentation_url: Mapped[Optional[str]] = mapped_column(String(500))
+    # Never auto-verified on creation: Draft | Submitted | Under Review | Revision Requested | Verified
+    status: Mapped[str] = mapped_column(String(40), default="Submitted", nullable=False, index=True)
+    is_public: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    mentor_feedback: Mapped[Optional[str]] = mapped_column(Text)
+    verified_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    verified_by_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
+
+    owner: Mapped["User"] = relationship(foreign_keys=[owner_id])
+    verified_by: Mapped[Optional["User"]] = relationship(foreign_keys=[verified_by_id])
+    skill_links: Mapped[List["ProjectSkill"]] = relationship(
+        back_populates="project", cascade="all, delete-orphan"
+    )
+
+
+class ProjectSkill(Base):
+    __tablename__ = "project_skills"
+    __table_args__ = (UniqueConstraint("project_id", "skill_id", name="uq_project_skill"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(
+        ForeignKey("projects.id", ondelete="CASCADE"), nullable=False
+    )
+    skill_id: Mapped[int] = mapped_column(
+        ForeignKey("skills.id", ondelete="CASCADE"), nullable=False
+    )
+
+    project: Mapped["Project"] = relationship(back_populates="skill_links")
+    skill: Mapped["Skill"] = relationship()

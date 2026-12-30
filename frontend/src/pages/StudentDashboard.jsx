@@ -9,6 +9,7 @@ import {
   ArrowRight,
   Briefcase,
   TrendingUp,
+  Plus,
 } from 'lucide-react';
 import api, { getApiError } from '../services/api';
 import StatCard from '../components/StatCard';
@@ -79,6 +80,9 @@ export default function StudentDashboard() {
           <div className="flex flex-wrap gap-3">
             <Link to="/challenges" className="btn-primary">
               <Code2 className="h-4 w-4" /> Browse Challenges
+            </Link>
+            <Link to="/projects" className="btn-secondary">
+              <Plus className="h-4 w-4" /> New Project
             </Link>
             <Link to="/skills" className="btn-secondary">
               <ShieldCheck className="h-4 w-4" /> Skill Profile

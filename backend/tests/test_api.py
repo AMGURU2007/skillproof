@@ -284,6 +284,131 @@ class SkillProofAPITestCase(unittest.TestCase):
         )
         self.assertEqual(apply_res.status_code, 201)
 
+    def test_06_projects_crud_and_verify(self) -> None:
+        student_token = self._login("student@skillproof.demo")
+        other_token = self._login("meera.test@example.com", "StrongPassword123!")
+        mentor_token = self._login("mentor@skillproof.demo")
+
+        skills_res = self.client.get("/api/skills", headers=self._headers(student_token))
+        self.assertEqual(skills_res.status_code, 200)
+        skill_items = skills_res.json().get("items") or skills_res.json()
+        linked_skill_ids = [skill_items[0]["id"]] if skill_items else []
+
+        # Unsafe javascript: URL must be rejected
+        bad_res = self.client.post(
+            "/api/projects",
+            headers=self._headers(student_token),
+            json={
+                "title": "Unsafe Project",
+                "category": "Web Development",
+                "description": "Attempting to attach an unsafe javascript URL scheme.",
+                "repo_url": "javascript:alert(1)",
+            },
+        )
+        self.assertEqual(bad_res.status_code, 422)
+
+        # Create project (must NOT be auto-verified)
+        create_res = self.client.post(
+            "/api/projects",
+            headers=self._headers(student_token),
+            json={
+                "title": "Campus Study Planner",
+                "category": "Web Development",
+                "description": "Full-stack React and FastAPI planner for organizing lab tasks and study streaks.",
+                "tech_stack": ["React", "FastAPI", "SQLAlchemy", "react"],
+                "repo_url": "https://github.com/student/study-planner",
+                "demo_url": "https://study-planner.example.com",
+                "skill_ids": linked_skill_ids,
+                "is_public": True,
+                "save_as_draft": False,
+            },
+        )
+        self.assertEqual(create_res.status_code, 201, create_res.text)
+        project = create_res.json()
+        self.assertEqual(project["status"], "Submitted")
+        self.assertNotEqual(project["status"], "Verified")
+        self.assertEqual(len(project["tech_stack"]), 3)  # deduplicated case-insensitively
+        project_id = project["id"]
+
+        # Listing & filtering
+        list_res = self.client.get(
+            "/api/projects?scope=mine&category=Web%20Development&search=Planner",
+            headers=self._headers(student_token),
+        )
+        self.assertEqual(list_res.status_code, 200)
+        self.assertTrue(any(p["id"] == project_id for p in list_res.json()["items"]))
+
+        # Owner update
+        upd_res = self.client.put(
+            f"/api/projects/{project_id}",
+            headers=self._headers(student_token),
+            json={
+                "title": "Campus Study Planner v2",
+                "documentation_url": "https://docs.example.com/study-planner",
+            },
+        )
+        self.assertEqual(upd_res.status_code, 200, upd_res.text)
+        self.assertEqual(upd_res.json()["title"], "Campus Study Planner v2")
+
+        # Non-owner student cannot edit or delete
+        self.assertEqual(
+            self.client.put(
+                f"/api/projects/{project_id}",
+                headers=self._headers(other_token),
+                json={"title": "Hijacked"},
+            ).status_code,
+            403,
+        )
+        self.assertEqual(
+            self.client.delete(
+                f"/api/projects/{project_id}",
+                headers=self._headers(other_token),
+            ).status_code,
+            403,
+        )
+
+        # Student cannot self-verify
+        self.assertEqual(
+            self.client.put(
+                f"/api/projects/{project_id}/review",
+                headers=self._headers(student_token),
+                json={"status": "Verified", "mentor_feedback": "Self approval attempt."},
+            ).status_code,
+            403,
+        )
+
+        # Mentor reviews and verifies project
+        rev_res = self.client.put(
+            f"/api/projects/{project_id}/review",
+            headers=self._headers(mentor_token),
+            json={
+                "status": "Verified",
+                "mentor_feedback": "Clean architecture, working endpoints, and clear documentation.",
+            },
+        )
+        self.assertEqual(rev_res.status_code, 200, rev_res.text)
+        self.assertEqual(rev_res.json()["status"], "Verified")
+        self.assertIsNotNone(rev_res.json()["verified_at"])
+
+        # Owner cannot edit verified project directly
+        locked_res = self.client.put(
+            f"/api/projects/{project_id}",
+            headers=self._headers(student_token),
+            json={"title": "Post-verification edit"},
+        )
+        self.assertEqual(locked_res.status_code, 400)
+
+        # Owner can delete own project
+        del_res = self.client.delete(
+            f"/api/projects/{project_id}",
+            headers=self._headers(student_token),
+        )
+        self.assertEqual(del_res.status_code, 200)
+        self.assertEqual(
+            self.client.get(f"/api/projects/{project_id}", headers=self._headers(student_token)).status_code,
+            404,
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
